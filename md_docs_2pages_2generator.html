@@ -347,7 +347,7 @@ Construction from a Single Word</h2>
 <div class="line">        std::println(<span class="stringliteral">&quot;Call {}: {}\t{}&quot;</span>, i, g0(), g1());</div>
 <div class="line">}</div>
 <div class="ttc" id="axoshiro_8h_html"><div class="ttname"><a href="xoshiro_8h.html">xoshiro.h</a></div><div class="ttdoc">An implementation of the xoshiro/xoroshiro family of pseudorandom number generators....</div></div>
-<div class="ttc" id="axoshiro_8h_html_acbac054ae0d786385a69f42215b966a6"><div class="ttname"><a href="xoshiro_8h.html#acbac054ae0d786385a69f42215b966a6">xso::rng64</a></div><div class="ttdeci">xoshiro_4x64_star_star rng64</div><div class="ttdoc">The recommended 64-bit output generator – used as xso::rng64.</div><div class="ttdef"><b>Definition</b> xoshiro.h:1210</div></div>
+<div class="ttc" id="axoshiro_8h_html_acbac054ae0d786385a69f42215b966a6"><div class="ttname"><a href="xoshiro_8h.html#acbac054ae0d786385a69f42215b966a6">xso::rng64</a></div><div class="ttdeci">xoshiro_4x64_star_star rng64</div><div class="ttdoc">The recommended 64-bit output generator – used as xso::rng64.</div><div class="ttdef"><b>Definition</b> xoshiro.h:1214</div></div>
 </div><!-- fragment --><ol type="1">
 <li>Create two <em>xoshiro</em> generators with very similar seeds, and print the results of a few calls to each.</li>
 <li>Reseed both generators with the same seed and again print the results of a few calls.</li>
@@ -390,8 +390,8 @@ Construction from Full State</h2>
 <div class="line">    std::println(<span class="stringliteral">&quot;h(): {}&quot;</span>, h());</div>
 <div class="line">}</div>
 <div class="ttc" id="aclassxso_1_1generator_html_a33cd134d984950233a58069db81d7776"><div class="ttname"><a href="classxso_1_1generator.html#a33cd134d984950233a58069db81d7776">xso::generator&lt; xoshiro_4x64, star_star&lt; 5, 7, 9, 1 &gt; &gt;::array_type</a></div><div class="ttdeci">typename xoshiro_4x64::array_type array_type</div><div class="ttdef"><b>Definition</b> xoshiro.h:84</div></div>
-<div class="ttc" id="aclassxso_1_1generator_html_adfcaf2151443bae42bd6d6da9589c5be"><div class="ttname"><a href="classxso_1_1generator.html#adfcaf2151443bae42bd6d6da9589c5be">xso::generator::get_state</a></div><div class="ttdeci">constexpr void get_state(Dst dst) const</div><div class="ttdoc">Copies the whole state into the destination iterator dst.</div><div class="ttdef"><b>Definition</b> xoshiro.h:320</div></div>
-<div class="ttc" id="axoshiro_8h_html_a4433189e70713da57738a24dbae0a8b3"><div class="ttname"><a href="xoshiro_8h.html#a4433189e70713da57738a24dbae0a8b3">xso::rng</a></div><div class="ttdeci">rng64 rng</div><div class="ttdoc">The recommended default generator for most usage – used as xso::rng.</div><div class="ttdef"><b>Definition</b> xoshiro.h:1213</div></div>
+<div class="ttc" id="aclassxso_1_1generator_html_adfcaf2151443bae42bd6d6da9589c5be"><div class="ttname"><a href="classxso_1_1generator.html#adfcaf2151443bae42bd6d6da9589c5be">xso::generator::get_state</a></div><div class="ttdeci">constexpr void get_state(Dst dst) const</div><div class="ttdoc">Copies the whole state into the destination iterator dst.</div><div class="ttdef"><b>Definition</b> xoshiro.h:324</div></div>
+<div class="ttc" id="axoshiro_8h_html_a4433189e70713da57738a24dbae0a8b3"><div class="ttname"><a href="xoshiro_8h.html#a4433189e70713da57738a24dbae0a8b3">xso::rng</a></div><div class="ttdeci">rng64 rng</div><div class="ttdoc">The recommended default generator for most usage – used as xso::rng.</div><div class="ttdef"><b>Definition</b> xoshiro.h:1217</div></div>
 </div><!-- fragment --><ol type="1">
 <li>Two default-constructed generators f and g are fully and randomly seeded.</li>
 <li>We print one output from each generator and expect those to be different.</li>
@@ -411,7 +411,7 @@ Construction from Full State</h2>
 <h1 class="doxsection"><a class="anchor" id="seeding-methods"></a>
 Seeding Methods</h1>
 <p>The term "seeding" is very commonly used in the context of random number generation. It just means setting the state to some given values.</p>
-<p>You can create a generator and seed it later if you wish. The <span class="tt"><a class="el" href="classxso_1_1generator.html#aa48eb64fa12256470363815c750d910f" title="Seeds the full state to random starting values.">xso::generator::seed</a></span> methods mirror the three constructors above:</p>
+<p>You can create a generator and seed it later if you wish. The <span class="tt"><a class="el" href="classxso_1_1generator.html#a2078774c6918d1e98ecf52bbe4191b06" title="Seeds the full state to random starting values using a combination of std::random_device and a high r...">xso::generator::seed</a></span> methods mirror the three constructors above:</p>
 <ul>
 <li>The no-argument version fully seeds the state from <a href="https://en.cppreference.com/w/cpp/numeric/random/random_device"><span class="tt">std::random_device</span></a> as described in the <a class="el" href="#default-construction">Default Construction</a> section.</li>
 <li>The single-unsigned-argument version seeds the state from that value, as described in the Unsigned Integer Construction section.</li>
@@ -532,7 +532,7 @@ Sampling with Replacement</h1>
 <div class="line"> </div>
 <div class="line">    <span class="keywordflow">return</span> 0;</div>
 <div class="line">}</div>
-<div class="ttc" id="aclassxso_1_1generator_html_ad12b3007fa365122789924e00e83196e"><div class="ttname"><a href="classxso_1_1generator.html#ad12b3007fa365122789924e00e83196e">xso::generator::sample</a></div><div class="ttdeci">constexpr T sample(T a, T b)</div><div class="ttdoc">Sampling method that returns a single integer value from a uniform distribution over [a,...</div><div class="ttdef"><b>Definition</b> xoshiro.h:343</div></div>
+<div class="ttc" id="aclassxso_1_1generator_html_ad12b3007fa365122789924e00e83196e"><div class="ttname"><a href="classxso_1_1generator.html#ad12b3007fa365122789924e00e83196e">xso::generator::sample</a></div><div class="ttdeci">constexpr T sample(T a, T b)</div><div class="ttdoc">Sampling method that returns a single integer value from a uniform distribution over [a,...</div><div class="ttdef"><b>Definition</b> xoshiro.h:347</div></div>
 </div><!-- fragment --><p>Sample output (varies from run to run):</p>
 <div class="fragment"><div class="line">Characters from [<span class="charliteral">&#39;a&#39;</span>,<span class="charliteral">&#39;z&#39;</span>]</div>
 <div class="line"><span class="charliteral">&#39;m&#39;</span> <span class="charliteral">&#39;b&#39;</span> <span class="charliteral">&#39;x&#39;</span></div>
@@ -608,7 +608,7 @@ Shuffling</h1>
 <div class="line">    rng.<a class="code hl_function" href="classxso_1_1generator.html#ae3ba7c5a4a28dae365cfd559acd12496">shuffle</a>(u);</div>
 <div class="line">    std::println(<span class="stringliteral">&quot;Shuffled: {}&quot;</span>, u);</div>
 <div class="line">}</div>
-<div class="ttc" id="aclassxso_1_1generator_html_ae3ba7c5a4a28dae365cfd559acd12496"><div class="ttname"><a href="classxso_1_1generator.html#ae3ba7c5a4a28dae365cfd559acd12496">xso::generator::shuffle</a></div><div class="ttdeci">constexpr void shuffle(Iter b, Iter e)</div><div class="ttdoc">This method shuffles the elements in an iteration.</div><div class="ttdef"><b>Definition</b> xoshiro.h:581</div></div>
+<div class="ttc" id="aclassxso_1_1generator_html_ae3ba7c5a4a28dae365cfd559acd12496"><div class="ttname"><a href="classxso_1_1generator.html#ae3ba7c5a4a28dae365cfd559acd12496">xso::generator::shuffle</a></div><div class="ttdeci">constexpr void shuffle(Iter b, Iter e)</div><div class="ttdoc">This method shuffles the elements in an iteration.</div><div class="ttdef"><b>Definition</b> xoshiro.h:585</div></div>
 </div><!-- fragment --><p>Sample output (varies from run to run):</p>
 <div class="fragment"><div class="line">Original: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]</div>
 <div class="line">Shuffled: [4, 5, 7, 9, 0, 8, 2, 1, 3, 6]</div>
@@ -633,7 +633,7 @@ Discarding</h1>
 <div class="line">    std::println(<span class="stringliteral">&quot;Next call rng0() yields: {}&quot;</span>, rng0()); <span class="comment">// &lt;4&gt;</span></div>
 <div class="line">    std::println(<span class="stringliteral">&quot;Next call rng1() yields: {}&quot;</span>, rng1()); <span class="comment">// &lt;4&gt;</span></div>
 <div class="line">}</div>
-<div class="ttc" id="aclassxso_1_1generator_html_aa15572094d2494e470c7342b7a64dab2"><div class="ttname"><a href="classxso_1_1generator.html#aa15572094d2494e470c7342b7a64dab2">xso::generator::discard</a></div><div class="ttdeci">void discard(std::uint64_t z)</div><div class="ttdoc">Discards the next z iterations in the random number sequence.</div><div class="ttdef"><b>Definition</b> xoshiro.h:614</div></div>
+<div class="ttc" id="aclassxso_1_1generator_html_aa15572094d2494e470c7342b7a64dab2"><div class="ttname"><a href="classxso_1_1generator.html#aa15572094d2494e470c7342b7a64dab2">xso::generator::discard</a></div><div class="ttdeci">void discard(std::uint64_t z)</div><div class="ttdoc">Discards the next z iterations in the random number sequence.</div><div class="ttdef"><b>Definition</b> xoshiro.h:618</div></div>
 </div><!-- fragment --><ol type="1">
 <li>Create a randomly seeded RNG.</li>
 <li>Make a copy of that generator &mdash; one with the exact same state.</li>
@@ -692,8 +692,8 @@ Jumping</h1>
 <div class="line">        }</div>
 <div class="line">    }</div>
 <div class="line">}</div>
-<div class="ttc" id="aclassxso_1_1generator_html_abc55e831802ffd96652c321f2f38d349"><div class="ttname"><a href="classxso_1_1generator.html#abc55e831802ffd96652c321f2f38d349">xso::generator::jump</a></div><div class="ttdeci">constexpr auto jump(std::size_t n, bool n_is_log2=false)</div><div class="ttdoc">Jumps the generator&#39;s state forward by J steps where J is either n or 2^n to accommodate huge jumps t...</div><div class="ttdef"><b>Definition</b> xoshiro.h:642</div></div>
-<div class="ttc" id="axoshiro_8h_html_ac1070168c155852dca7df21a59985647"><div class="ttname"><a href="xoshiro_8h.html#ac1070168c155852dca7df21a59985647">xso::jump_coefficients</a></div><div class="ttdeci">constexpr auto jump_coefficients(std::size_t J, bool J_is_log2=false)</div><div class="ttdoc">Returns the coefficients of the jump polynomial that can be used to jump a generator/state ahead by  ...</div><div class="ttdef"><b>Definition</b> xoshiro.h:1303</div></div>
+<div class="ttc" id="aclassxso_1_1generator_html_abc55e831802ffd96652c321f2f38d349"><div class="ttname"><a href="classxso_1_1generator.html#abc55e831802ffd96652c321f2f38d349">xso::generator::jump</a></div><div class="ttdeci">constexpr auto jump(std::size_t n, bool n_is_log2=false)</div><div class="ttdoc">Jumps the generator&#39;s state forward by J steps where J is either n or 2^n to accommodate huge jumps t...</div><div class="ttdef"><b>Definition</b> xoshiro.h:646</div></div>
+<div class="ttc" id="axoshiro_8h_html_ac1070168c155852dca7df21a59985647"><div class="ttname"><a href="xoshiro_8h.html#ac1070168c155852dca7df21a59985647">xso::jump_coefficients</a></div><div class="ttdeci">constexpr auto jump_coefficients(std::size_t J, bool J_is_log2=false)</div><div class="ttdoc">Returns the coefficients of the jump polynomial that can be used to jump a generator/state ahead by  ...</div><div class="ttdef"><b>Definition</b> xoshiro.h:1307</div></div>
 </div><!-- fragment --><ol type="1">
 <li>Construct two identical generators <span class="tt">r0</span> and <span class="tt">r1</span>.</li>
 <li>Here we using a very modest jump size so the <span class="tt">discard</span> method has no issues.</li>
@@ -783,9 +783,9 @@ Extra Methods</h1>
 <div class="line">    <a class="code hl_function" href="xoshiro_8h.html#af5723a480082f0aed2c0b982492e83fe">xso::jump_polynomial&lt;state&gt;</a>(c, power, <span class="keyword">true</span>).coefficients().to_words(poly_words.begin());</div>
 <div class="line">    std::println(<span class="stringliteral">&quot;jump75:    {::#x}&quot;</span>, poly_words);</div>
 <div class="line">}</div>
-<div class="ttc" id="aclassxso_1_1xoshiro_html"><div class="ttname"><a href="classxso_1_1xoshiro.html">xso::xoshiro</a></div><div class="ttdoc">The state for the Xoshiro family of pseudorandom number generators.</div><div class="ttdef"><b>Definition</b> xoshiro.h:829</div></div>
-<div class="ttc" id="axoshiro_8h_html_ae6327bd526ffaf07bfb2334a357f9e51"><div class="ttname"><a href="xoshiro_8h.html#ae6327bd526ffaf07bfb2334a357f9e51">xso::characteristic_polynomial</a></div><div class="ttdeci">auto characteristic_polynomial()</div><div class="ttdoc">Returns the characteristic polynomial for our state&#39;s transition matrix as a gf2::BitPolynomial.</div><div class="ttdef"><b>Definition</b> xoshiro.h:1634</div></div>
-<div class="ttc" id="axoshiro_8h_html_af5723a480082f0aed2c0b982492e83fe"><div class="ttname"><a href="xoshiro_8h.html#af5723a480082f0aed2c0b982492e83fe">xso::jump_polynomial</a></div><div class="ttdeci">auto jump_polynomial(gf2::BitPolynomial&lt; typename State::word_type &gt; const &amp;c, std::size_t N, bool N_is_log2=false)</div><div class="ttdoc">Returns a jump polynomial that moves the generator type J steps ahead in its random number stream.</div><div class="ttdef"><b>Definition</b> xoshiro.h:1648</div></div>
+<div class="ttc" id="aclassxso_1_1xoshiro_html"><div class="ttname"><a href="classxso_1_1xoshiro.html">xso::xoshiro</a></div><div class="ttdoc">The state for the Xoshiro family of pseudorandom number generators.</div><div class="ttdef"><b>Definition</b> xoshiro.h:833</div></div>
+<div class="ttc" id="axoshiro_8h_html_ae6327bd526ffaf07bfb2334a357f9e51"><div class="ttname"><a href="xoshiro_8h.html#ae6327bd526ffaf07bfb2334a357f9e51">xso::characteristic_polynomial</a></div><div class="ttdeci">auto characteristic_polynomial()</div><div class="ttdoc">Returns the characteristic polynomial for our state&#39;s transition matrix as a gf2::BitPolynomial.</div><div class="ttdef"><b>Definition</b> xoshiro.h:1638</div></div>
+<div class="ttc" id="axoshiro_8h_html_af5723a480082f0aed2c0b982492e83fe"><div class="ttname"><a href="xoshiro_8h.html#af5723a480082f0aed2c0b982492e83fe">xso::jump_polynomial</a></div><div class="ttdeci">auto jump_polynomial(gf2::BitPolynomial&lt; typename State::word_type &gt; const &amp;c, std::size_t N, bool N_is_log2=false)</div><div class="ttdoc">Returns a jump polynomial that moves the generator type J steps ahead in its random number stream.</div><div class="ttdef"><b>Definition</b> xoshiro.h:1652</div></div>
 </div><!-- fragment --><ol type="1">
 <li>We create a specific xoshiro state.</li>
 <li>Use <a href="https://nessan.github.io/gf2"><span class="tt">gf2</span></a> to extract the transition matrix's characteristic polynomial \(c(x)\).</li>

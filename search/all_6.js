@@ -1,7 +1,7 @@
 var searchData=
 [
   ['generality_0',['Generality',['../index.html#generality',1,'']]],
-  ['generator_1',['generator',['../classxso_1_1generator.html',1,'xso::generator&lt; State, Scrambler &gt;'],['../classxso_1_1generator.html#a611b99b9baabf535816175004da23c8b',1,'xso::generator::generator()'],['../classxso_1_1generator.html#ab0f5253198dab61e4d641541d37cf817',1,'xso::generator::generator(word_type s)'],['../classxso_1_1generator.html#ab775ae2863599933f2d9676dbdb87b16',1,'xso::generator::generator(Iter b, Iter e)']]],
+  ['generator_1',['generator',['../classxso_1_1generator.html',1,'xso::generator&lt; State, Scrambler &gt;'],['../classxso_1_1generator.html#a8a0fbaadb106ae27b8cb31cdb8cf3dcc',1,'xso::generator::generator()'],['../classxso_1_1generator.html#ab0f5253198dab61e4d641541d37cf817',1,'xso::generator::generator(word_type s)'],['../classxso_1_1generator.html#ab775ae2863599933f2d9676dbdb87b16',1,'xso::generator::generator(Iter b, Iter e)']]],
   ['generator_20api_20overview_2',['Generator API Overview',['../md_docs_2pages_2generator.html#generator-api-overview',1,'']]],
   ['generator_20class_3',['The Generator Class',['../md_docs_2pages_2generator.html',1,'']]],
   ['generator_3c_20xoroshiro_5f16x64_2c_20plus_5fplus_3c_2023_2c_2015_2c_200_20_3e_20_3e_4',['generator&lt; xoroshiro_16x64, plus_plus&lt; 23, 15, 0 &gt; &gt;',['../classxso_1_1generator.html',1,'xso']]],

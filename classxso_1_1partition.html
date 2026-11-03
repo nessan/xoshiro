@@ -136,8 +136,8 @@ $(function(){initNavTree('classxso_1_1partition.html','','classxso_1_1partition-
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:abe34f71f85cb3a6706e4ca6c5baa27d1" id="r_abe34f71f85cb3a6706e4ca6c5baa27d1"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abe34f71f85cb3a6706e4ca6c5baa27d1">partition</a> (const RNG &amp;<a class="el" href="xoshiro_8h.html#a4433189e70713da57738a24dbae0a8b3">rng</a>, std::size_t n_partitions)</td></tr>
-<tr class="memdesc:abe34f71f85cb3a6706e4ca6c5baa27d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a <em>partition</em> for the passed parent random number generator <span class="tt"><a class="el" href="xoshiro_8h.html#a4433189e70713da57738a24dbae0a8b3" title="The recommended default generator for most usage – used as xso::rng.">rng</a></span>.  <br /></td></tr>
+<tr class="memitem:ad969df2473023122c5e01b07aeb52c32" id="r_ad969df2473023122c5e01b07aeb52c32"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad969df2473023122c5e01b07aeb52c32">partition</a> (const RNG &amp;for_rng, std::size_t n_partitions)</td></tr>
+<tr class="memdesc:ad969df2473023122c5e01b07aeb52c32"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a <em>partition</em> for the passed parent random number generator <span class="tt"><a class="el" href="xoshiro_8h.html#a4433189e70713da57738a24dbae0a8b3" title="The recommended default generator for most usage – used as xso::rng.">rng</a></span>.  <br /></td></tr>
 <tr class="memitem:af4728a19af49489f4faf257b269ae54c" id="r_af4728a19af49489f4faf257b269ae54c"><td class="memItemLeft" align="right" valign="top"><a id="af4728a19af49489f4faf257b269ae54c" name="af4728a19af49489f4faf257b269ae54c"></a>
 RNG&#160;</td><td class="memItemRight" valign="bottom"><b>next</b> ()</td></tr>
 <tr class="memdesc:af4728a19af49489f4faf257b269ae54c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the next generator that is seeded at the start of the next sub-stream of the parent random number stream. <br /></td></tr>
@@ -148,8 +148,8 @@ class xso::partition&lt; RNG &gt;</div><p>Partition a random number stream into 
 <p>The <span class="tt">RNG</span> template parameter should be a PRNG that defines an appropriate jump method.</p>
 <p>Given a parent random number generator we can split its random number stream into a number of non-overlapping partitions. The substreams are just independent random number generators of the same type as the parent but seeded at the start of each partition. Each call to the partition's <span class="tt"><a class="el" href="#af4728a19af49489f4faf257b269ae54c" title="Returns the next generator that is seeded at the start of the next sub-stream of the parent random nu...">next()</a></span> method returns the next such generator. </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="abe34f71f85cb3a6706e4ca6c5baa27d1" name="abe34f71f85cb3a6706e4ca6c5baa27d1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abe34f71f85cb3a6706e4ca6c5baa27d1">&#9670;&#160;</a></span>partition()</h2>
+<a id="ad969df2473023122c5e01b07aeb52c32" name="ad969df2473023122c5e01b07aeb52c32"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad969df2473023122c5e01b07aeb52c32">&#9670;&#160;</a></span>partition()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -162,7 +162,7 @@ template&lt;typename RNG&gt; </div>
         <tr>
           <td class="memname"><a class="el" href="classxso_1_1partition.html">xso::partition</a>&lt; RNG &gt;::partition </td>
           <td>(</td>
-          <td class="paramtype">const RNG &amp;</td>          <td class="paramname"><span class="paramname"><em>rng</em></span>, </td>
+          <td class="paramtype">const RNG &amp;</td>          <td class="paramname"><span class="paramname"><em>for_rng</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>

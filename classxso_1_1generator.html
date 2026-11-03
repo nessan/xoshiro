@@ -137,8 +137,8 @@ $(function(){initNavTree('classxso_1_1generator.html','','classxso_1_1generator-
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Constructors:</div></td></tr>
-<tr class="memitem:a611b99b9baabf535816175004da23c8b" id="r_a611b99b9baabf535816175004da23c8b"><td class="memItemLeft" align="right" valign="top">constexpr&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a611b99b9baabf535816175004da23c8b">generator</a> ()</td></tr>
-<tr class="memdesc:a611b99b9baabf535816175004da23c8b"><td class="mdescLeft">&#160;</td><td class="mdescRight">The default constructor seeds the full underlying state randomly.  <br /></td></tr>
+<tr class="memitem:a8a0fbaadb106ae27b8cb31cdb8cf3dcc" id="r_a8a0fbaadb106ae27b8cb31cdb8cf3dcc"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8a0fbaadb106ae27b8cb31cdb8cf3dcc">generator</a> ()</td></tr>
+<tr class="memdesc:a8a0fbaadb106ae27b8cb31cdb8cf3dcc"><td class="mdescLeft">&#160;</td><td class="mdescRight">The default constructor seeds the full underlying state randomly using a combination of <span class="tt">std::random_device</span> and a high resolution clock.  <br /></td></tr>
 <tr class="memitem:ab0f5253198dab61e4d641541d37cf817" id="r_ab0f5253198dab61e4d641541d37cf817"><td class="memItemLeft" align="right" valign="top">constexpr&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab0f5253198dab61e4d641541d37cf817">generator</a> (<a class="el" href="#abb2fc073e6f30d544026f5e9bc655c4c">word_type</a> s)</td></tr>
 <tr class="memdesc:ab0f5253198dab61e4d641541d37cf817"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct a generator quickly but <b>not well</b> from a single unsigned integer value.  <br /></td></tr>
 <tr class="memitem:ab775ae2863599933f2d9676dbdb87b16" id="r_ab775ae2863599933f2d9676dbdb87b16"><td class="memTemplParams" colspan="2">template&lt;std::input_iterator Iter&gt; <br />
@@ -146,8 +146,8 @@ requires std::convertible_to&lt;std::iter_value_t&lt;Iter&gt;, <a class="el" hre
 <tr class="memitem:ab775ae2863599933f2d9676dbdb87b16 template"><td class="memItemLeft" align="right" valign="top">constexpr&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab775ae2863599933f2d9676dbdb87b16">generator</a> (Iter b, Iter e)</td></tr>
 <tr class="memdesc:ab775ae2863599933f2d9676dbdb87b16"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct and seed from an iteration of unsigned words which are all copied into the state.  <br /></td></tr>
 <tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Seeding methods:</div></td></tr>
-<tr class="memitem:aa48eb64fa12256470363815c750d910f" id="r_aa48eb64fa12256470363815c750d910f"><td class="memItemLeft" align="right" valign="top">constexpr void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa48eb64fa12256470363815c750d910f">seed</a> ()</td></tr>
-<tr class="memdesc:aa48eb64fa12256470363815c750d910f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Seeds the full state to random starting values.  <br /></td></tr>
+<tr class="memitem:a2078774c6918d1e98ecf52bbe4191b06" id="r_a2078774c6918d1e98ecf52bbe4191b06"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2078774c6918d1e98ecf52bbe4191b06">seed</a> ()</td></tr>
+<tr class="memdesc:a2078774c6918d1e98ecf52bbe4191b06"><td class="mdescLeft">&#160;</td><td class="mdescRight">Seeds the full state to random starting values using a combination of <span class="tt">std::random_device</span> and a high resolution clock.  <br /></td></tr>
 <tr class="memitem:a7919b349d191e43400cac533b94a992e" id="r_a7919b349d191e43400cac533b94a992e"><td class="memItemLeft" align="right" valign="top">constexpr void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7919b349d191e43400cac533b94a992e">seed</a> (<a class="el" href="#abb2fc073e6f30d544026f5e9bc655c4c">word_type</a> seed)</td></tr>
 <tr class="memdesc:a7919b349d191e43400cac533b94a992e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Seeds the generator quickly but probably <b>not well</b> from a single unsigned integer value.  <br /></td></tr>
 <tr class="memitem:a5264b217bfbc30d50a86298891ace8ef" id="r_a5264b217bfbc30d50a86298891ace8ef"><td class="memTemplParams" colspan="2">template&lt;std::input_iterator Src&gt; <br />
@@ -237,7 +237,7 @@ using&#160;</td><td class="memItemRight" valign="bottom"><b>array_type</b> = typ
 <tr class="memdesc:a01f5c8ac40100cb4c1dc9a47f1402743"><td class="mdescLeft">&#160;</td><td class="mdescRight">Class method that returns a name for this <em>type</em> of generator &mdash; combining State and Scrambler names.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-member-group" class="groupheader"><a id="member-group" name="member-group"></a>
-Items required for the std::uniform_random_bit_generator concept:</h2></td></tr>
+Items required for the &lt;tt&gt;std::uniform_random_bit_generator&lt;/tt&gt; concept:</h2></td></tr>
 <tr class="memitem:af67c09af07a4e6c2591f6eac890f373c" id="r_af67c09af07a4e6c2591f6eac890f373c"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af67c09af07a4e6c2591f6eac890f373c">result_type</a> = <a class="el" href="#abb2fc073e6f30d544026f5e9bc655c4c">word_type</a></td></tr>
 <tr class="memdesc:af67c09af07a4e6c2591f6eac890f373c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The unsigned integer type returned by the generator's <span class="tt"><a class="el" href="#ab14296fc62b77ecb6162c2ecda72dfbc" title="Returns the next random value from the generator which is a result_type unsigned integer.">operator()()</a></span> method.  <br /></td></tr>
 <tr class="memitem:a39148807aaf79790d70dd4e87c1fc6c0" id="r_a39148807aaf79790d70dd4e87c1fc6c0"><td class="memItemLeft" align="right" valign="top">static constexpr <a class="el" href="#af67c09af07a4e6c2591f6eac890f373c">result_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a39148807aaf79790d70dd4e87c1fc6c0">min</a> () noexcept</td></tr>
@@ -296,8 +296,8 @@ Note</h1>
 </div>
 </div>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="a611b99b9baabf535816175004da23c8b" name="a611b99b9baabf535816175004da23c8b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a611b99b9baabf535816175004da23c8b">&#9670;&#160;</a></span>generator() <span class="overload">[1/3]</span></h2>
+<a id="a8a0fbaadb106ae27b8cb31cdb8cf3dcc" name="a8a0fbaadb106ae27b8cb31cdb8cf3dcc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8a0fbaadb106ae27b8cb31cdb8cf3dcc">&#9670;&#160;</a></span>generator() <span class="overload">[1/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -316,18 +316,18 @@ template&lt;typename State, typename Scrambler&gt; </div>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>The default constructor seeds the full underlying state randomly. </p>
+<p>The default constructor seeds the full underlying state randomly using a combination of <span class="tt">std::random_device</span> and a high resolution clock. </p>
 <p>This will produce a <em>high quality</em> stream of random outputs that are different on each run.</p>
 <h1 class="doxsection"><a class="anchor" id="example-6"></a>
 Example</h1>
 <div class="fragment"><div class="line"><a class="code hl_typedef" href="xoshiro_8h.html#a4433189e70713da57738a24dbae0a8b3">xso::rng</a> <a class="code hl_typedef" href="xoshiro_8h.html#a4433189e70713da57738a24dbae0a8b3">rng</a>;</div>
 <div class="line">assert(<a class="code hl_typedef" href="xoshiro_8h.html#a4433189e70713da57738a24dbae0a8b3">rng</a>() != <a class="code hl_typedef" href="xoshiro_8h.html#a4433189e70713da57738a24dbae0a8b3">rng</a>());  <span class="comment">// Very, very unlucky if they are equal!</span></div>
-<div class="ttc" id="axoshiro_8h_html_a4433189e70713da57738a24dbae0a8b3"><div class="ttname"><a href="xoshiro_8h.html#a4433189e70713da57738a24dbae0a8b3">xso::rng</a></div><div class="ttdeci">rng64 rng</div><div class="ttdoc">The recommended default generator for most usage – used as xso::rng.</div><div class="ttdef"><b>Definition</b> xoshiro.h:1213</div></div>
+<div class="ttc" id="axoshiro_8h_html_a4433189e70713da57738a24dbae0a8b3"><div class="ttname"><a href="xoshiro_8h.html#a4433189e70713da57738a24dbae0a8b3">xso::rng</a></div><div class="ttdeci">rng64 rng</div><div class="ttdoc">The recommended default generator for most usage – used as xso::rng.</div><div class="ttdef"><b>Definition</b> xoshiro.h:1217</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -660,7 +660,7 @@ template&lt;std::integral T&gt; </div>
 <p>Example </p><div class="fragment"><div class="line"><a class="code hl_typedef" href="xoshiro_8h.html#a4433189e70713da57738a24dbae0a8b3">xso::rng</a> <a class="code hl_typedef" href="xoshiro_8h.html#a4433189e70713da57738a24dbae0a8b3">rng</a>;</div>
 <div class="line">std::vector&lt;int&gt; vec = {10, 20, 30, 40, 50};</div>
 <div class="line"><span class="keyword">auto</span> idx = <a class="code hl_typedef" href="xoshiro_8h.html#a4433189e70713da57738a24dbae0a8b3">rng</a>.index(vec.size());</div>
-<div class="line">assert(idx &gt;= 0 &amp;&amp; idx &lt; vec.size());</div>
+<div class="line">assert(idx &lt; vec.size());</div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -702,9 +702,9 @@ Example</h1>
 <div class="line"><span class="keywordflow">for</span> (<span class="keyword">auto</span> i = 0uz; i &lt; <a class="code hl_function" href="#a65ab4a83922c2da9fbb2c0baaf204273">xso::rng::word_count</a>(); ++i) assert_eq(r0[i], r1[i]);</div>
 <div class="line">assert_eq(r0(), r1());</div>
 <div class="ttc" id="aclassxso_1_1generator_html_a65ab4a83922c2da9fbb2c0baaf204273"><div class="ttname"><a href="#a65ab4a83922c2da9fbb2c0baaf204273">xso::generator&lt; xoshiro_4x64, star_star&lt; 5, 7, 9, 1 &gt; &gt;::word_count</a></div><div class="ttdeci">static constexpr std::size_t word_count()</div><div class="ttdef"><b>Definition</b> xoshiro.h:92</div></div>
-<div class="ttc" id="aclassxso_1_1generator_html_aa15572094d2494e470c7342b7a64dab2"><div class="ttname"><a href="#aa15572094d2494e470c7342b7a64dab2">xso::generator::discard</a></div><div class="ttdeci">void discard(std::uint64_t z)</div><div class="ttdoc">Discards the next z iterations in the random number sequence.</div><div class="ttdef"><b>Definition</b> xoshiro.h:614</div></div>
-<div class="ttc" id="aclassxso_1_1generator_html_abc55e831802ffd96652c321f2f38d349"><div class="ttname"><a href="#abc55e831802ffd96652c321f2f38d349">xso::generator::jump</a></div><div class="ttdeci">constexpr auto jump(std::size_t n, bool n_is_log2=false)</div><div class="ttdoc">Jumps the generator&#39;s state forward by J steps where J is either n or 2^n to accommodate huge jumps t...</div><div class="ttdef"><b>Definition</b> xoshiro.h:642</div></div>
-<div class="ttc" id="axoshiro_8h_html_ac1070168c155852dca7df21a59985647"><div class="ttname"><a href="xoshiro_8h.html#ac1070168c155852dca7df21a59985647">xso::jump_coefficients</a></div><div class="ttdeci">constexpr auto jump_coefficients(std::size_t J, bool J_is_log2=false)</div><div class="ttdoc">Returns the coefficients of the jump polynomial that can be used to jump a generator/state ahead by  ...</div><div class="ttdef"><b>Definition</b> xoshiro.h:1303</div></div>
+<div class="ttc" id="aclassxso_1_1generator_html_aa15572094d2494e470c7342b7a64dab2"><div class="ttname"><a href="#aa15572094d2494e470c7342b7a64dab2">xso::generator::discard</a></div><div class="ttdeci">void discard(std::uint64_t z)</div><div class="ttdoc">Discards the next z iterations in the random number sequence.</div><div class="ttdef"><b>Definition</b> xoshiro.h:618</div></div>
+<div class="ttc" id="aclassxso_1_1generator_html_abc55e831802ffd96652c321f2f38d349"><div class="ttname"><a href="#abc55e831802ffd96652c321f2f38d349">xso::generator::jump</a></div><div class="ttdeci">constexpr auto jump(std::size_t n, bool n_is_log2=false)</div><div class="ttdoc">Jumps the generator&#39;s state forward by J steps where J is either n or 2^n to accommodate huge jumps t...</div><div class="ttdef"><b>Definition</b> xoshiro.h:646</div></div>
+<div class="ttc" id="axoshiro_8h_html_ac1070168c155852dca7df21a59985647"><div class="ttname"><a href="xoshiro_8h.html#ac1070168c155852dca7df21a59985647">xso::jump_coefficients</a></div><div class="ttdeci">constexpr auto jump_coefficients(std::size_t J, bool J_is_log2=false)</div><div class="ttdoc">Returns the coefficients of the jump polynomial that can be used to jump a generator/state ahead by  ...</div><div class="ttdef"><b>Definition</b> xoshiro.h:1307</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -817,7 +817,7 @@ Note</h1>
 <h1 class="doxsection"><a class="anchor" id="example-5"></a>
 Example</h1>
 <div class="fragment"><div class="line">assert_eq(<a class="code hl_function" href="#a03377013445800130225e58b58d9c57a">xso::rng::max</a>(), std::numeric_limits&lt;typename xso::rng::result_type&gt;::max());</div>
-<div class="ttc" id="aclassxso_1_1generator_html_a03377013445800130225e58b58d9c57a"><div class="ttname"><a href="#a03377013445800130225e58b58d9c57a">xso::generator&lt; xoshiro_4x64, star_star&lt; 5, 7, 9, 1 &gt; &gt;::max</a></div><div class="ttdeci">static constexpr result_type max() noexcept</div><div class="ttdef"><b>Definition</b> xoshiro.h:147</div></div>
+<div class="ttc" id="aclassxso_1_1generator_html_a03377013445800130225e58b58d9c57a"><div class="ttname"><a href="#a03377013445800130225e58b58d9c57a">xso::generator&lt; xoshiro_4x64, star_star&lt; 5, 7, 9, 1 &gt; &gt;::max</a></div><div class="ttdeci">static constexpr result_type max() noexcept</div><div class="ttdef"><b>Definition</b> xoshiro.h:149</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -853,7 +853,7 @@ Note</h1>
 <h1 class="doxsection"><a class="anchor" id="example-4"></a>
 Example</h1>
 <div class="fragment"><div class="line">assert_eq(<a class="code hl_function" href="#a39148807aaf79790d70dd4e87c1fc6c0">xso::rng::min</a>(), 0);</div>
-<div class="ttc" id="aclassxso_1_1generator_html_a39148807aaf79790d70dd4e87c1fc6c0"><div class="ttname"><a href="#a39148807aaf79790d70dd4e87c1fc6c0">xso::generator&lt; xoshiro_4x64, star_star&lt; 5, 7, 9, 1 &gt; &gt;::min</a></div><div class="ttdeci">static constexpr result_type min() noexcept</div><div class="ttdef"><b>Definition</b> xoshiro.h:136</div></div>
+<div class="ttc" id="aclassxso_1_1generator_html_a39148807aaf79790d70dd4e87c1fc6c0"><div class="ttname"><a href="#a39148807aaf79790d70dd4e87c1fc6c0">xso::generator&lt; xoshiro_4x64, star_star&lt; 5, 7, 9, 1 &gt; &gt;::min</a></div><div class="ttdeci">static constexpr result_type min() noexcept</div><div class="ttdef"><b>Definition</b> xoshiro.h:138</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -971,7 +971,7 @@ Example</h1>
 <div class="line">    <span class="keywordtype">double</span> fraction = <span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(c) / <span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(n_trials);</div>
 <div class="line">    assert(fraction &gt; 0.16 &amp;&amp; fraction &lt; 0.18);  <span class="comment">// Each element should be chosen about 1/6 of the time</span></div>
 <div class="line">}</div>
-<div class="ttc" id="aclassxso_1_1generator_html_ad12b3007fa365122789924e00e83196e"><div class="ttname"><a href="#ad12b3007fa365122789924e00e83196e">xso::generator::sample</a></div><div class="ttdeci">constexpr T sample(T a, T b)</div><div class="ttdoc">Sampling method that returns a single integer value from a uniform distribution over [a,...</div><div class="ttdef"><b>Definition</b> xoshiro.h:343</div></div>
+<div class="ttc" id="aclassxso_1_1generator_html_ad12b3007fa365122789924e00e83196e"><div class="ttname"><a href="#ad12b3007fa365122789924e00e83196e">xso::generator::sample</a></div><div class="ttdeci">constexpr T sample(T a, T b)</div><div class="ttdoc">Sampling method that returns a single integer value from a uniform distribution over [a,...</div><div class="ttdef"><b>Definition</b> xoshiro.h:347</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -1319,8 +1319,8 @@ Example</h1>
 </div><!-- fragment --> 
 </div>
 </div>
-<a id="aa48eb64fa12256470363815c750d910f" name="aa48eb64fa12256470363815c750d910f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa48eb64fa12256470363815c750d910f">&#9670;&#160;</a></span>seed() <span class="overload">[1/3]</span></h2>
+<a id="a2078774c6918d1e98ecf52bbe4191b06" name="a2078774c6918d1e98ecf52bbe4191b06"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2078774c6918d1e98ecf52bbe4191b06">&#9670;&#160;</a></span>seed() <span class="overload">[1/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1339,12 +1339,12 @@ template&lt;typename State, typename Scrambler&gt; </div>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>Seeds the full state to random starting values. </p>
+<p>Seeds the full state to random starting values using a combination of <span class="tt">std::random_device</span> and a high resolution clock. </p>
 <p>This will produce a high quality stream of random outputs that are different on each run.</p>
 <h1 class="doxsection"><a class="anchor" id="example-9"></a>
 Example</h1>
@@ -1352,9 +1352,9 @@ Example</h1>
 <div class="line"><a class="code hl_typedef" href="xoshiro_8h.html#a4433189e70713da57738a24dbae0a8b3">xso::rng</a> rng1{0x12345678};</div>
 <div class="line">assert_eq(rng0(), rng1());          <span class="comment">// Same seed =&gt; same stream</span></div>
 <div class="line">assert_eq(rng0(), rng1());          <span class="comment">// Same seed =&gt; same stream</span></div>
-<div class="line">rng0.<a class="code hl_function" href="#aa48eb64fa12256470363815c750d910f">seed</a>();                        <span class="comment">// Now reseed randomly</span></div>
+<div class="line">rng0.<a class="code hl_function" href="#a2078774c6918d1e98ecf52bbe4191b06">seed</a>();                        <span class="comment">// Now reseed randomly</span></div>
 <div class="line">assert(rng0() != rng1());           <span class="comment">// Very, very unlucky if they are equal!</span></div>
-<div class="ttc" id="aclassxso_1_1generator_html_aa48eb64fa12256470363815c750d910f"><div class="ttname"><a href="#aa48eb64fa12256470363815c750d910f">xso::generator::seed</a></div><div class="ttdeci">constexpr void seed()</div><div class="ttdoc">Seeds the full state to random starting values.</div><div class="ttdef"><b>Definition</b> xoshiro.h:216</div></div>
+<div class="ttc" id="aclassxso_1_1generator_html_a2078774c6918d1e98ecf52bbe4191b06"><div class="ttname"><a href="#a2078774c6918d1e98ecf52bbe4191b06">xso::generator::seed</a></div><div class="ttdeci">void seed()</div><div class="ttdoc">Seeds the full state to random starting values using a combination of std::random_device and a high r...</div><div class="ttdef"><b>Definition</b> xoshiro.h:220</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -1401,11 +1401,11 @@ Example</h1>
 <div class="fragment"><div class="line"><a class="code hl_typedef" href="xoshiro_8h.html#a4433189e70713da57738a24dbae0a8b3">xso::rng</a> rng0, rng1;</div>
 <div class="line">assert(rng0() != rng1());                                       <span class="comment">// Very, very unlucky if they are equal!</span></div>
 <div class="line"><a class="code hl_typedef" href="#a33cd134d984950233a58069db81d7776">xso::rng::array_type</a> seed_words = {0x12345678, 0x9abcdef0, 0x13579bdf, 0x2468ace0};</div>
-<div class="line">rng0.<a class="code hl_function" href="#aa48eb64fa12256470363815c750d910f">seed</a>(seed_words.cbegin(), seed_words.cend());</div>
-<div class="line">rng1.<a class="code hl_function" href="#aa48eb64fa12256470363815c750d910f">seed</a>(seed_words.cbegin(), seed_words.cend());</div>
+<div class="line">rng0.<a class="code hl_function" href="#a2078774c6918d1e98ecf52bbe4191b06">seed</a>(seed_words.cbegin(), seed_words.cend());</div>
+<div class="line">rng1.<a class="code hl_function" href="#a2078774c6918d1e98ecf52bbe4191b06">seed</a>(seed_words.cbegin(), seed_words.cend());</div>
 <div class="line">assert_eq(rng0(), rng1());                                      <span class="comment">// Same seed =&gt; same stream</span></div>
 <div class="line"><a class="code hl_typedef" href="#a33cd134d984950233a58069db81d7776">xso::rng::array_type</a> zero_words = {0, 0, 0, 0};</div>
-<div class="line">rng0.<a class="code hl_function" href="#aa48eb64fa12256470363815c750d910f">seed</a>(zero_words.cbegin(), zero_words.cend());              <span class="comment">// Bad: all zero seed!</span></div>
+<div class="line">rng0.<a class="code hl_function" href="#a2078774c6918d1e98ecf52bbe4191b06">seed</a>(zero_words.cbegin(), zero_words.cend());              <span class="comment">// Bad: all zero seed!</span></div>
 <div class="line"><span class="keywordflow">for</span> (<span class="keyword">auto</span> i = 0uz; i &lt; 40; ++i) assert_eq(rng0(), 0);           <span class="comment">// Will always produce zeros!</span></div>
 </div><!-- fragment --> 
 </div>
@@ -1441,8 +1441,8 @@ template&lt;typename State, typename Scrambler&gt; </div>
 Example</h1>
 <div class="fragment"><div class="line"><a class="code hl_typedef" href="xoshiro_8h.html#a4433189e70713da57738a24dbae0a8b3">xso::rng</a> rng0, rng1;</div>
 <div class="line">assert(rng0() != rng1());   <span class="comment">// Very, very unlucky if they are equal!</span></div>
-<div class="line">rng0.<a class="code hl_function" href="#aa48eb64fa12256470363815c750d910f">seed</a>(0x12345678);</div>
-<div class="line">rng1.<a class="code hl_function" href="#aa48eb64fa12256470363815c750d910f">seed</a>(0x12345678);</div>
+<div class="line">rng0.<a class="code hl_function" href="#a2078774c6918d1e98ecf52bbe4191b06">seed</a>(0x12345678);</div>
+<div class="line">rng1.<a class="code hl_function" href="#a2078774c6918d1e98ecf52bbe4191b06">seed</a>(0x12345678);</div>
 <div class="line">assert_eq(rng0(), rng1());  <span class="comment">// Same seed =&gt; same stream</span></div>
 </div><!-- fragment --> 
 </div>
