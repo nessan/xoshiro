@@ -8,8 +8,8 @@ project(xoshiro DESCRIPTION "xoshiro/xoroshiro random number generators in C++" 
 add_library(${PROJECT_NAME} INTERFACE)
 add_library(${PROJECT_NAME}::${PROJECT_NAME} ALIAS ${PROJECT_NAME})
 
-# We use C++20 features.
-target_compile_features(${PROJECT_NAME} INTERFACE cxx_std_20)
+# We use C++23 features.
+target_compile_features(${PROJECT_NAME} INTERFACE cxx_std_23)
 
 # Where to find the headers.
 target_sources(${PROJECT_NAME} INTERFACE
@@ -23,7 +23,7 @@ option(GF2 "Download the `gf2` library for extra functionality?" OFF)
 if (GF2)
 
     # Fetch a minimal archive of the `gf2` library from a remote repo.
-    include(FetchContent) 
+    include(FetchContent)
     FetchContent_Declare(gf2 URL https://github.com/nessan/gf2/releases/download/current/gf2.zip)
     FetchContent_MakeAvailable(gf2)
 
