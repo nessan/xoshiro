@@ -111,10 +111,12 @@ public:
     /// ```
     /// assert_eq(xso::rng::type_string(), "xoshiro<4x64,17,45> with star_star<5,7,9,1>");
     /// ```
-    static constexpr auto type_string() { return std::format("{} with {}", State::type_string(), Scrambler::type_string()); }
+    static constexpr auto type_string() {
+        return std::format("{} with {}", State::type_string(), Scrambler::type_string());
+    }
 
     /// @}
-    /// @name Items required for the std::uniform_random_bit_generator concept:
+    /// @name Items required for the `std::uniform_random_bit_generator` concept:
     /// @{
 
     /// The unsigned integer type returned by the generator's `operator()()` method.
@@ -150,7 +152,8 @@ public:
     /// @name Constructors:
     /// @{
 
-    /// The default constructor seeds the full underlying state randomly.
+    /// The default constructor seeds the full underlying state randomly using a combination of `std::random_device`
+    /// and a high resolution clock.
     ///
     /// This will produce a _high quality_ stream of random outputs that are different on each run.
     ///
@@ -159,7 +162,7 @@ public:
     /// xso::rng rng;
     /// assert(rng() != rng());  // Very, very unlucky if they are equal!
     /// ```
-    constexpr generator() { seed(); }
+    generator() { seed(); }
 
     /// Construct a generator quickly but **not well** from a single unsigned integer value.
     ///
@@ -200,7 +203,8 @@ public:
     /// @name Seeding methods:
     /// @{
 
-    /// Seeds the full state to random starting values.
+    /// Seeds the full state to random starting values using a combination of `std::random_device` and a
+    /// high resolution clock.
     ///
     /// This will produce a high quality stream of random outputs that are different on each run.
     ///
@@ -213,7 +217,7 @@ public:
     /// rng0.seed();                        // Now reseed randomly
     /// assert(rng0() != rng1());           // Very, very unlucky if they are equal!
     /// ```
-    constexpr void seed() {
+    void seed() {
         // We will use std::random_device as the principal source of entropy.
         std::random_device dev;
 
@@ -375,7 +379,7 @@ public:
     /// xso::rng rng;
     /// std::vector<int> vec = {10, 20, 30, 40, 50};
     /// auto idx = rng.index(vec.size());
-    /// assert(idx >= 0 && idx < vec.size());
+    /// assert(idx < vec.size());
     /// ```
     template<std::integral T>
     constexpr T index(T len) {
@@ -1240,7 +1244,7 @@ public:
     /// generator.
     ///
     /// **NOTE:** The requested number of partitions is silently adjusted if it is zero.
-    partition(const RNG& rng, std::size_t n_partitions) : m_rng{rng} {
+    partition(const RNG& for_rng, std::size_t n_partitions) : m_rng{for_rng} {
         // Make sure the requested number of partitions makes sense -- silently fix any issues.
         if (n_partitions == 0) n_partitions = 1;
 
