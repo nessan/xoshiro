@@ -1,5 +1,6 @@
 # The Generator Class
 
+
 ## Introduction
 
 The `xso::generator` template class can be used to make _any variant_ from the xoshiro/xoroshiro family of random number generators.
